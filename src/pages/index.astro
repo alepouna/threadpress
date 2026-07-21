@@ -1,0 +1,432 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Threadpress — turn JSONL into readable chat" description="A private, browser-based JSONL conversation formatter for Unsloth exports.">
+  <main>
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Threadpress home"><span>TP</span> Threadpress</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <i class="theme-icon theme-icon-moon" data-lucide="moon" aria-hidden="true"></i>
+        <i class="theme-icon theme-icon-sun" data-lucide="sun" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <section class="hero" id="upload-view">
+      <div class="hero-copy">
+        <h1>Convert your <em>AI chats</em> to beautiful <em>exportable pages</em></h1>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="file-input">
+        <input id="file-input" type="file" accept=".jsonl,.json,application/json" />
+        <span class="file-mark" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+        <strong>Drop your chat export here</strong>
+        <span>or click to choose a file</span>
+        <small>Processed in your browser</small>
+      </label>
+    </section>
+
+    <section class="home-showcase" id="home-showcase">
+      <div class="showcase-heading supports-heading">
+        <h2>Supports these formats</h2>
+      </div>
+
+      <div class="provider-board">
+        <article class="provider-item active"><span class="provider-icon"><i data-lucide="rabbit" aria-hidden="true"></i></span><strong>Unsloth <small>JSONL</small></strong></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/openai.svg" alt="" /></span><strong>OpenAI / ChatGPT</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/claude.svg" alt="" /></span><strong>Anthropic / Claude</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/gemini.svg" alt="" /></span><strong>Google Gemini</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/metaai.svg" alt="" /></span><strong>Meta AI</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/mistral.svg" alt="" /></span><strong>Mistral AI</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/grok.svg" alt="" /></span><strong>xAI / Grok</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/copilot.svg" alt="" /></span><strong>Microsoft Copilot</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/perplexity.svg" alt="" /></span><strong>Perplexity</strong><small class="wip">WIP</small></article>
+        <article class="provider-item disabled" aria-disabled="true"><span class="provider-icon"><img src="/provider-icons/deepseek.svg" alt="" /></span><strong>DeepSeek</strong><small class="wip">WIP</small></article>
+      </div>
+
+      <div class="export-showcase">
+        <div class="showcase-heading compact">
+          <h2>See it in action</h2>
+        </div>
+
+        <div class="preview-grid">
+          <figure class="export-preview">
+            <div class="preview-frame browser-preview">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="preview-paper"><b></b><strong></strong><span></span><span></span><span class="short"></span></div>
+            </div>
+            <figcaption><span><i data-lucide="globe-2" aria-hidden="true"></i>Web page</span><small>Standalone and shareable</small></figcaption>
+          </figure>
+          <figure class="export-preview">
+            <div class="preview-frame pdf-preview">
+              <div class="preview-paper"><b></b><strong></strong><span></span><span></span><span class="short"></span></div>
+            </div>
+            <figcaption><span><i data-lucide="file-text" aria-hidden="true"></i>PDF</span><small>Typeset for print</small></figcaption>
+          </figure>
+          <figure class="export-preview">
+            <div class="preview-frame image-preview">
+              <div class="preview-paper"><b></b><strong></strong><span></span><span></span><span class="short"></span></div>
+            </div>
+            <figcaption><span><i data-lucide="image" aria-hidden="true"></i>PNG</span><small>High-resolution image</small></figcaption>
+          </figure>
+        </div>
+
+        <a class="showcase-cta" href="#upload-view">Convert your chats <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <footer class="home-footer" id="home-footer">
+      <a href="https://github.com/alepouna/threadpress" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .08 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.64-1.37-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.66c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z" /></svg> GitHub</a>
+      <span>— Made with a flavor of macchiato by <a href="https://alepouna.net" target="_blank" rel="noopener noreferrer">alepouna.net</a></span>
+    </footer>
+
+    <section class="workspace" id="workspace" hidden>
+      <aside class="toolbar">
+        <div class="sidebar-header">
+          <p>Current file</p>
+          <h2 id="file-name">Conversation</h2>
+          <p id="file-summary">0 threads · 0 messages</p>
+        </div>
+
+        <div class="conversation-picker">
+          <span class="picker-label" id="conversation-label">Conversation</span>
+          <button class="picker-trigger" id="conversation-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="conversation-label conversation-value">
+            <span id="conversation-value">Select a conversation</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="picker-menu" id="conversation-menu" role="listbox" aria-labelledby="conversation-label" hidden></div>
+          <select id="conversation-select" tabindex="-1" aria-hidden="true" hidden></select>
+        </div>
+
+        <label class="sidebar-field" for="title-input"><span>Title</span>
+          <input id="title-input" type="text" autocomplete="off" />
+        </label>
+
+        <div class="detail-settings">
+          <p>Names & metadata</p>
+          <div class="name-fields">
+            <label class="sidebar-field" for="user-label"><span>User label</span><input id="user-label" type="text" value="User" autocomplete="off" /></label>
+            <label class="sidebar-field" for="assistant-label"><span>Assistant label</span><input id="assistant-label" type="text" value="Assistant" autocomplete="off" /></label>
+          </div>
+          <label class="sidebar-field" for="model-name"><span>Model name</span><input id="model-name" type="text" placeholder="Auto-detect or enter a name" autocomplete="off" /></label>
+          <div class="setting-row">
+            <div><strong>Show model</strong><span id="model-state">Shown</span></div>
+            <button class="switch" id="model-toggle" type="button" aria-pressed="true" aria-label="Show model name"><i></i></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Token estimates</strong><span id="token-state">Hidden</span></div>
+            <button class="switch" id="token-toggle" type="button" aria-pressed="false" aria-label="Show token estimates"><i></i></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Timestamps</strong><span id="timestamp-state">Hidden</span></div>
+            <button class="switch" id="timestamp-toggle" type="button" aria-pressed="false" aria-label="Show timestamps"><i></i></button>
+          </div>
+        </div>
+
+        <div class="sidebar-field option-picker" id="tool-mode-picker">
+          <span id="tool-mode-label">Tool calls</span>
+          <button class="picker-trigger" type="button" data-picker-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="tool-mode-label tool-mode-value">
+            <span id="tool-mode-value" data-picker-value>Show</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="picker-menu" data-picker-menu role="listbox" aria-labelledby="tool-mode-label" hidden>
+            <button class="picker-option" type="button" role="option" data-picker-option data-value="hide"><strong>Hide</strong></button>
+            <button class="picker-option" type="button" role="option" data-picker-option data-value="remark"><strong>Hide with remark</strong></button>
+            <button class="picker-option" type="button" role="option" data-picker-option data-value="show"><strong>Show</strong></button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div><strong>Show date</strong><span id="date-state">Shown</span></div>
+          <button class="switch" id="date-toggle" type="button" aria-pressed="true" aria-label="Show date"><i></i></button>
+        </div>
+
+        <div class="appearance-settings">
+          <p>Appearance</p>
+          <div class="sidebar-field option-picker" id="font-picker">
+            <span id="font-label">Font</span>
+            <button class="picker-trigger" type="button" data-picker-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="font-label font-value">
+              <span id="font-value" data-picker-value>Editorial serif</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="picker-menu" data-picker-menu role="listbox" aria-labelledby="font-label" hidden>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="serif"><strong>Editorial serif</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="classic"><strong>Classic serif</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="sans"><strong>Clean sans</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="humanist"><strong>Humanist sans</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="geometric"><strong>Geometric sans</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="mono"><strong>Modern mono</strong></button>
+              <button class="picker-option" type="button" role="option" data-picker-option data-value="typewriter"><strong>Typewriter</strong></button>
+            </div>
+          </div>
+          <label class="sidebar-field size-field" for="overall-size"><span>Overall scale <output id="overall-size-value" for="overall-size">100%</output></span>
+            <input id="overall-size" type="range" min="0.65" max="1.45" step="0.05" value="1" />
+          </label>
+          <label class="sidebar-field size-field" for="message-size"><span>Message text <output id="message-size-value" for="message-size">100%</output></span>
+            <input id="message-size" type="range" min="0.65" max="1.45" step="0.05" value="1" />
+          </label>
+          <div class="sidebar-field"><span>Export theme</span>
+            <div class="theme-options" id="export-theme" role="group" aria-label="Export theme">
+              <button type="button" data-export-theme="light" aria-pressed="true">Light</button>
+              <button type="button" data-export-theme="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <p>Export</p>
+          <button class="action primary" id="export-html" type="button"><span class="action-text">Web page</span><i data-lucide="code-xml" aria-hidden="true"></i></button>
+          <button class="action" id="export-pdf" type="button"><span class="action-text">Print / PDF</span><i data-lucide="printer" aria-hidden="true"></i></button>
+          <button class="action" id="export-png" type="button"><span class="action-text">Export PNG</span><i data-lucide="image" aria-hidden="true"></i></button>
+          <button class="action" id="export-md" type="button"><span class="action-text">Markdown</span><i data-lucide="file-text" aria-hidden="true"></i></button>
+        </div>
+
+        <button class="new-file" id="new-file" type="button">← Choose another file</button>
+      </aside>
+
+      <div class="page-wrap">
+        <article class="thread-page" id="thread-page" aria-live="polite">
+          <header class="thread-header">
+            <p>THREADPRESS / CHAT TRANSCRIPT</p>
+            <h1 id="thread-title">Conversation</h1>
+            <div class="thread-meta"><span id="thread-count">0 messages</span><span id="thread-model" hidden></span><span id="thread-date"></span></div>
+          </header>
+          <div id="messages"></div>
+          <footer>
+            <div class="thread-credit">
+              <span>Threadpress - Export your AI chats elegantly -</span>
+              <a href="https://github.com/alepouna/threadpress" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .08 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.64-1.37-2.22-.26-4.56-1.14-4.56-5.05 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.66c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.92-2.34 4.79-4.57 5.04.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z" /></svg>GitHub</a>
+            </div>
+            <span id="page-number">01</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>import '../scripts/app.js';</script>
+</Layout>
+
+<style>
+  :root { --ink: #171713; --canvas: #e9e8df; --paper: #fffef7; --panel: #171713; --panel-text: #fffef7; --acid: #d8ff57; --blue: #2148ff; --tool: #f2f0dd; --line: rgba(23, 23, 19, .22); --glow: rgba(216, 255, 87, .42); }
+  :global(html[data-theme="dark"]) { --ink: #f1f0e7; --canvas: #0e0e0c; --paper: #1b1b17; --panel: #080807; --panel-text: #f1f0e7; --acid: #c7ed4f; --blue: #8ba2ff; --tool: #2a2921; --line: rgba(241, 240, 231, .2); --glow: rgba(98, 120, 32, .3); }
+  main { min-height: 100vh; background: radial-gradient(circle at 82% 8%, var(--glow), transparent 22rem), var(--canvas); transition: background-color .25s, color .25s; }
+  .masthead { height: 68px; position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 4vw, 56px); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--canvas) 88%, transparent); backdrop-filter: blur(16px); }
+  .brand { color: inherit; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+  .brand span { width: 34px; height: 34px; display: grid; place-items: center; background: var(--panel); color: var(--acid); font-family: "Courier New", monospace; letter-spacing: -.08em; }
+  .theme-toggle { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font: 400 1.1rem/1 serif; transition: background .2s, color .2s, transform .2s; }
+  .theme-toggle .theme-icon { grid-area: 1 / 1; width: 17px; height: 17px; display: block; stroke-width: 1.7; }
+  .theme-icon-sun { display: none !important; }
+  :global(html[data-theme="dark"]) .theme-icon-moon { display: none !important; }
+  :global(html[data-theme="dark"]) .theme-icon-sun { display: block !important; }
+  .theme-toggle:hover { background: var(--ink); color: var(--paper); transform: rotate(12deg); }
+  .hero { min-height: calc(100vh - 68px); padding: clamp(56px, 8vh, 96px) clamp(24px, 5vw, 80px); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, .75fr); align-items: center; gap: clamp(40px, 5vw, 80px); }
+  .hero h1 { max-width: 900px; margin: 0; font: 500 clamp(3.2rem, 5.6vw, 6rem)/.93 "Iowan Old Style", Baskerville, Georgia, serif; letter-spacing: -.055em; }
+  .hero h1 em { color: var(--blue); font-weight: 400; white-space: nowrap; text-decoration: underline .07em var(--acid); text-underline-offset: .08em; }
+  .dropzone { min-height: 440px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--panel); color: var(--panel-text); padding: 48px; text-align: center; cursor: pointer; box-shadow: 20px 20px 0 var(--acid); transition: transform .2s ease, box-shadow .2s ease; }
+  .dropzone:hover, .dropzone.dragging { transform: translate(-5px, -5px); box-shadow: 30px 30px 0 var(--acid); }
+  .dropzone::after { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(255,255,255,.28); pointer-events: none; }
+  .dropzone input { position: absolute; opacity: 0; pointer-events: none; }
+  .file-mark { width: 78px; height: 78px; display: grid; place-items: center; margin-bottom: 34px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; color: var(--acid); font: 300 2.5rem/1 "Iowan Old Style", serif; }
+  .file-mark svg { width: 30px; height: 30px; stroke-width: 1.4; }
+  .dropzone strong { white-space: nowrap; font: 500 clamp(1.65rem, 2.3vw, 2.1rem)/1 "Iowan Old Style", serif; }
+  .dropzone > span:not(.file-mark) { margin-top: 12px; opacity: .68; }
+  .dropzone small { position: absolute; bottom: 34px; font: 700 .62rem/1 "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .55; }
+  .home-showcase { padding: clamp(90px, 11vw, 170px) clamp(24px, 7vw, 110px) clamp(70px, 8vw, 110px); background: var(--panel); color: var(--panel-text); border-top: 1px solid rgba(255,255,255,.1); }
+  .showcase-heading { max-width: 780px; margin-bottom: 64px; }
+  .showcase-heading h2 { margin: 0; font: 500 clamp(2.9rem, 5.5vw, 5.8rem)/.94 "Iowan Old Style", Baskerville, serif; letter-spacing: -.05em; }
+  .supports-heading { margin-bottom: 48px; }
+  .provider-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.16); border-left: 1px solid rgba(255,255,255,.16); }
+  .provider-item { min-width: 0; min-height: 118px; position: relative; display: flex; align-items: center; gap: 14px; padding: 20px; border-right: 1px solid rgba(255,255,255,.16); border-bottom: 1px solid rgba(255,255,255,.16); }
+  .provider-item.disabled { opacity: .48; filter: saturate(.45); }
+  .provider-item.active { background: color-mix(in srgb, var(--acid) 8%, transparent); }
+  .provider-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; background: #fffef7; color: #171713; }
+  .provider-icon img, .provider-icon svg { width: 22px; height: 22px; object-fit: contain; }
+  .provider-item.active .provider-icon { background: var(--acid); }
+  .provider-item strong { min-width: 0; font: 650 .82rem/1.35 "Avenir Next", sans-serif; }
+  .provider-item strong small { display: block; margin-top: 3px; color: var(--acid); font: 700 .58rem/1 "Courier New", monospace; letter-spacing: .06em; }
+  .wip { position: absolute; top: 10px; right: 10px; padding: 4px 5px; border: 1px solid rgba(255,255,255,.28); color: rgba(255,255,255,.75); font: 700 .52rem/1 "Courier New", monospace; letter-spacing: .08em; }
+  .export-showcase { margin-top: clamp(90px, 10vw, 140px); }
+  .showcase-heading.compact { max-width: 880px; margin-bottom: 54px; }
+  .showcase-heading.compact h2 { font-size: clamp(2.7rem, 4.8vw, 5rem); }
+  .preview-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 36px); }
+  .export-preview { margin: 0; }
+  .preview-frame { height: clamp(280px, 31vw, 460px); position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #10100e; }
+  .preview-frame::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 75% 18%, rgba(216,255,87,.2), transparent 38%); }
+  .browser-preview { padding-top: 26px; }
+  .browser-bar { height: 26px; position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 0 10px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .browser-bar i { width: 5px; height: 5px; display: block; border-radius: 50%; background: rgba(255,255,255,.3); }
+  .preview-paper { width: 66%; height: 76%; position: relative; z-index: 1; padding: 12%; background: #fffef7; box-shadow: 0 20px 55px rgba(0,0,0,.34); transform: translateY(6%); }
+  .preview-paper b, .preview-paper strong, .preview-paper span { display: block; }
+  .preview-paper b { width: 28%; height: 3px; margin-bottom: 18%; background: #2148ff; }
+  .preview-paper strong { width: 76%; height: 12%; margin-bottom: 20%; background: #171713; }
+  .preview-paper span { width: 100%; height: 3px; margin-top: 11%; background: #a9a89f; }
+  .preview-paper span.short { width: 64%; }
+  .pdf-preview { background: color-mix(in srgb, var(--acid) 9%, #10100e); }
+  .pdf-preview .preview-paper { width: 58%; height: 82%; transform: rotate(-2deg) translateY(7%); }
+  .image-preview { background: color-mix(in srgb, var(--blue) 16%, #10100e); }
+  .image-preview .preview-paper { width: 72%; height: 72%; transform: translateY(8%); }
+  .export-preview figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-top: 16px; }
+  .export-preview figcaption > span { display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 700; }
+  .export-preview figcaption svg { width: 16px; height: 16px; color: var(--acid); }
+  .export-preview figcaption small { color: rgba(255,255,255,.45); font-size: .7rem; }
+  .showcase-cta { width: fit-content; min-height: 54px; margin: 64px auto 0; padding: 0 20px; display: flex; align-items: center; gap: 32px; background: var(--acid); color: #171713; text-decoration: none; font: 700 .78rem/1 "Avenir Next", sans-serif; transition: transform .2s, box-shadow .2s; }
+  .showcase-cta svg { width: 17px; height: 17px; }
+  .showcase-cta:hover { transform: translateY(-3px); box-shadow: 8px 8px 0 var(--blue); }
+  .home-footer { min-height: 104px; padding: 28px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: center; gap: 7px; border-top: 1px solid var(--line); color: color-mix(in srgb, var(--ink) 56%, transparent); font: 600 .68rem/1.4 "Avenir Next", sans-serif; }
+  .home-footer > a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+  .home-footer svg { width: 14px; height: 14px; }
+  .home-footer a { text-underline-offset: 3px; }
+  .home-footer a:hover { color: var(--blue); }
+  .workspace { min-height: calc(100vh - 68px); grid-template-columns: 310px minmax(0, 1fr); }
+  .workspace:not([hidden]) { display: grid; }
+  .toolbar { position: sticky; top: 86px; height: calc(100vh - 104px); margin: 18px 0 18px 18px; padding: 30px 22px 22px; display: flex; flex-direction: column; overflow-y: auto; background: var(--panel); color: var(--panel-text); border: 1px solid rgba(255,255,255,.12); border-radius: 0; box-shadow: 0 22px 60px rgba(0,0,0,.2); scrollbar-color: rgba(255,255,255,.22) transparent; scrollbar-width: thin; }
+  .toolbar::before { content: ""; position: absolute; top: 0; right: 24px; left: 24px; height: 3px; border-radius: 0 0 4px 4px; background: var(--acid); }
+  .sidebar-header { padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .sidebar-header > p:first-child, .toolbar-actions > p { margin: 0 0 8px; color: var(--acid); font: 700 .64rem/1 "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .toolbar h2 { margin: 0; word-break: break-word; font: 650 1rem/1.35 "Avenir Next", sans-serif; }
+  .toolbar h2 + p { margin: 7px 0 0; color: rgba(255,255,255,.55); font: 500 .72rem/1.4 "Avenir Next", sans-serif; }
+  .conversation-picker, .option-picker { position: relative; }
+  .conversation-picker { margin-top: 24px; }
+  .picker-label { display: block; color: rgba(255,255,255,.66); font: 650 .72rem/1 "Avenir Next", sans-serif; }
+  .picker-trigger { width: 100%; min-height: 44px; margin-top: 9px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid rgba(255,255,255,.15); border-radius: 0; background: rgba(255,255,255,.055); color: var(--panel-text); cursor: pointer; text-align: left; font: 600 .76rem/1.25 "Avenir Next", sans-serif; }
+  .picker-trigger:hover, .picker-trigger[aria-expanded="true"] { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.085); }
+  .picker-trigger:focus-visible { outline: 3px solid color-mix(in srgb, var(--acid) 30%, transparent); outline-offset: 2px; }
+  .picker-trigger > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picker-trigger svg { width: 16px; flex: 0 0 16px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: transform .2s; }
+  .picker-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .picker-menu { position: absolute; z-index: 4; top: calc(100% + 8px); left: 0; right: 0; max-height: 240px; padding: 6px; overflow-y: auto; border: 1px solid rgba(255,255,255,.14); border-radius: 0; background: color-mix(in srgb, var(--panel) 92%, white); box-shadow: 0 18px 40px rgba(0,0,0,.38); }
+  :global(.picker-option) { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 7px; padding: 10px; border: 0; border-radius: 0; background: transparent; color: var(--panel-text); cursor: pointer; text-align: left; }
+  :global(.picker-option:hover), :global(.picker-option:focus-visible) { outline: none; background: rgba(255,255,255,.08); }
+  :global(.picker-option[aria-selected="true"]) { background: color-mix(in srgb, var(--acid) 14%, transparent); color: var(--acid); }
+  :global(.picker-option span) { font: 700 .62rem/1.4 "Courier New", monospace; opacity: .58; }
+  :global(.picker-option strong) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .74rem/1.25 "Avenir Next", sans-serif; }
+  :global(.option-picker .picker-option) { display: block; }
+  .sidebar-field { display: grid; gap: 9px; margin-top: 18px; color: rgba(255,255,255,.66); font: 650 .72rem/1 "Avenir Next", sans-serif; }
+  .option-picker .picker-trigger { margin-top: 0; }
+  .sidebar-field input[type="text"] { width: 100%; min-height: 42px; padding: 0 11px; border: 1px solid rgba(255,255,255,.15); border-radius: 0; outline: none; background: rgba(255,255,255,.055); color: var(--panel-text); font: 600 .76rem/1.2 "Avenir Next", sans-serif; }
+  .sidebar-field input[type="text"]:focus { border-color: var(--acid); box-shadow: 0 0 0 2px color-mix(in srgb, var(--acid) 22%, transparent); }
+  .sidebar-field input[type="text"]::placeholder { color: rgba(255,255,255,.34); }
+  .detail-settings { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); }
+  .detail-settings > p { margin: 0; color: var(--acid); font: 700 .64rem/1 "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .name-fields .sidebar-field { min-width: 0; margin-top: 16px; }
+  .detail-settings > .sidebar-field { margin-top: 16px; }
+  .setting-row { margin-top: 18px; padding: 13px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,.13); border-radius: 0; background: rgba(255,255,255,.045); }
+  .setting-row div { display: grid; gap: 3px; }
+  .setting-row strong { font-size: .78rem; }
+  .setting-row span { color: rgba(255,255,255,.52); font-size: .68rem; }
+  .switch { width: 38px; height: 22px; position: relative; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.18); cursor: pointer; transition: background .2s; }
+  .switch i { width: 16px; height: 16px; position: absolute; top: 3px; left: 3px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.24); transition: transform .2s; }
+  .switch[aria-pressed="true"] { background: var(--acid); }
+  .switch[aria-pressed="true"] i { transform: translateX(16px); }
+  .appearance-settings { margin-top: 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); }
+  .appearance-settings > p { margin: 0; color: var(--acid); font: 700 .64rem/1 "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; }
+  .appearance-settings .sidebar-field { margin-top: 16px; }
+  .size-field > span { display: flex; justify-content: space-between; }
+  .size-field output { color: var(--acid); font-family: "Courier New", monospace; }
+  .size-field input[type="range"] { width: 100%; height: 3px; margin: 8px 0; appearance: none; border-radius: 0; background: rgba(255,255,255,.18); accent-color: var(--acid); }
+  .size-field input[type="range"]::-webkit-slider-thumb { width: 14px; height: 14px; appearance: none; border: 2px solid var(--panel); border-radius: 50%; background: var(--acid); box-shadow: 0 0 0 1px var(--acid); cursor: pointer; }
+  .theme-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .theme-options button { min-height: 38px; border: 1px solid rgba(255,255,255,.15); border-radius: 0; background: rgba(255,255,255,.045); color: rgba(255,255,255,.68); cursor: pointer; font: 650 .72rem/1 "Avenir Next", sans-serif; }
+  .theme-options button + button { border-left: 0; }
+  .theme-options button[aria-pressed="true"] { background: var(--acid); color: #171713; }
+  .toolbar-actions { margin-top: 30px; display: grid; gap: 8px; }
+  .action { min-height: 45px; display: flex; align-items: center; justify-content: space-between; padding: 0 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 0; background: rgba(255,255,255,.045); color: var(--panel-text); cursor: pointer; font: 650 .73rem/1 "Avenir Next", sans-serif; transition: border-color .2s, background .2s, transform .2s; }
+  .action:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.075); transform: translateY(-1px); }
+  .action.primary { background: var(--acid); color: #171713; border-color: var(--acid); }
+  .action > svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .action:disabled { opacity: .5; cursor: wait; }
+  .new-file { margin-top: auto; padding: 11px 4px; border: 0; background: none; color: rgba(255,255,255,.58); text-align: left; cursor: pointer; font: 600 .72rem/1 "Avenir Next", sans-serif; }
+  .new-file:hover { color: var(--acid); }
+  .page-wrap { padding: clamp(35px, 6vw, 90px); overflow: hidden; }
+  .thread-page { --document-font: "Iowan Old Style", Baskerville, Georgia, serif; --message-size: 1.06em; --assistant-message-size: 1.18em; width: min(100%, 900px); min-height: 1160px; margin: 0 auto; padding: clamp(38px, 7vw, 86px); background: var(--paper); color: var(--ink); font-size: 1rem; box-shadow: 0 30px 80px rgba(25,25,20,.16); }
+  .thread-page[data-export-theme="light"] { --ink: #171713; --paper: #fffef7; --panel: #171713; --panel-text: #fffef7; --blue: #2148ff; --tool: #f2f0dd; --line: rgba(23, 23, 19, .22); }
+  .thread-page[data-export-theme="dark"] { --ink: #f1f0e7; --paper: #1b1b17; --panel: #080807; --panel-text: #f1f0e7; --blue: #8ba2ff; --tool: #2a2921; --line: rgba(241, 240, 231, .2); }
+  .thread-page[data-font="sans"] { --document-font: "Avenir Next", "Segoe UI", sans-serif; }
+  .thread-page[data-font="classic"] { --document-font: Palatino, "Palatino Linotype", "Book Antiqua", serif; }
+  .thread-page[data-font="humanist"] { --document-font: Optima, Candara, "Trebuchet MS", sans-serif; }
+  .thread-page[data-font="geometric"] { --document-font: "Century Gothic", Futura, "Avenir Next", sans-serif; }
+  .thread-page[data-font="mono"] { --document-font: Menlo, Monaco, Consolas, monospace; }
+  .thread-page[data-font="typewriter"] { --document-font: "Courier New", Courier, monospace; }
+  .thread-header > p { margin: 0; color: var(--blue); font: 700 .64em/1 "Courier New", monospace; letter-spacing: .1em; }
+  .thread-header h1 { max-width: 680px; margin: 35px 0 55px; font: 500 clamp(2.8em, 9vw, 5em)/.94 var(--document-font); letter-spacing: -.05em; overflow-wrap: anywhere; }
+  .thread-meta { display: flex; justify-content: space-between; padding: 15px 0; border-block: 1px solid var(--ink); font: 700 .63em/1 "Courier New", monospace; text-transform: uppercase; }
+  #thread-model { margin-left: auto; color: var(--blue); }
+  #thread-date { margin-left: auto; }
+  :global(.message) { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 38px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  :global(.message[hidden]) { display: none !important; }
+  :global(.message-label) { display: flex; flex-direction: column; gap: 15px; font: 700 .64em/1 "Courier New", monospace; text-transform: uppercase; }
+  :global(.message-label span) { color: #99988e; }
+  :global(.message.assistant .message-label strong) { color: var(--blue); }
+  :global(.message.system .message-label strong), :global(.message.tool .message-label strong) { color: #977600; }
+  :global(.message-details) { display: grid; gap: 5px; margin-top: 2px; color: color-mix(in srgb, var(--ink) 52%, transparent); text-transform: none; }
+  :global(.message-details small) { display: block; font: 500 .86em/1.25 "Courier New", monospace; letter-spacing: 0; }
+  :global(.message-content) { min-width: 0; overflow-wrap: anywhere; font-family: var(--document-font); font-size: var(--message-size); font-weight: 400; line-height: 1.7; }
+  :global(.message-content p) { margin: 0 0 1em; white-space: pre-wrap; }
+  :global(.message-content > :first-child) { margin-top: 0; }
+  :global(.message-content > :last-child) { margin-bottom: 0; }
+  :global(.message-content h1), :global(.message-content h2), :global(.message-content h3) { margin: 1.4em 0 .55em; font-family: var(--document-font); line-height: 1.08; }
+  :global(.message-content h1) { font-size: 1.8em; }
+  :global(.message-content h2) { font-size: 1.5em; }
+  :global(.message-content h3) { font-size: 1.25em; }
+  :global(.message-content ul), :global(.message-content ol) { padding-left: 1.4em; }
+  :global(.message-content blockquote) { margin: 1.25em 0; padding-left: 1.2em; border-left: 3px solid var(--blue); color: color-mix(in srgb, var(--ink) 72%, transparent); }
+  :global(.message-content a) { color: var(--blue); text-underline-offset: 3px; }
+  :global(.message-content code) { padding: .14em .34em; background: var(--tool); font: .82em/1.5 "Courier New", monospace; }
+  :global(.message-content pre) { max-width: 100%; margin: 1.25em 0; padding: 18px; overflow-x: auto; background: var(--panel); color: var(--panel-text); }
+  :global(.message-content pre code) { padding: 0; background: none; color: inherit; }
+  :global(.message-content table) { width: 100%; border-collapse: collapse; font-size: .9em; }
+  :global(.message-content th), :global(.message-content td) { padding: 8px; border: 1px solid var(--line); text-align: left; }
+  :global(.message-content img) { max-width: 100%; height: auto; }
+  :global(.message.assistant .message-content p) { font-size: var(--assistant-message-size); }
+  :global(.message.system .message-content), :global(.message.tool-call .message-content) { padding: 18px; background: var(--tool); }
+  .thread-page footer { display: flex; justify-content: space-between; margin-top: 80px; padding-top: 15px; border-top: 1px solid var(--ink); font: 700 .58em/1 "Courier New", monospace; text-transform: uppercase; }
+  .thread-page footer a { color: inherit; text-decoration: none; }
+  .thread-page footer a:hover { color: var(--blue); }
+  .thread-credit { display: flex; align-items: center; gap: 6px; text-transform: none; }
+  .thread-credit > a { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+  .thread-credit svg { width: 12px; height: 12px; }
+  .toast { position: fixed; z-index: 10; right: 24px; bottom: 24px; max-width: 420px; padding: 16px 20px; background: var(--panel); color: var(--panel-text); transform: translateY(30px); opacity: 0; pointer-events: none; transition: .25s ease; font: 700 .72rem/1.4 "Courier New", monospace; }
+  .toast.visible { transform: translateY(0); opacity: 1; }
+  .toast.error { background: #c63d2d; }
+  [hidden] { display: none !important; }
+  @media (max-width: 850px) {
+    .hero { min-height: auto; grid-template-columns: 1fr; }
+    .dropzone { min-height: 340px; }
+    .workspace:not([hidden]) { display: block; }
+    .toolbar { position: relative; top: 0; width: auto; height: auto; margin: 14px; }
+    .new-file { margin-top: 35px; }
+    .page-wrap { padding: 24px; }
+    .provider-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .preview-grid { grid-template-columns: 1fr; }
+    .preview-frame { height: min(88vw, 480px); }
+  }
+  @media (max-width: 560px) {
+    .hero { padding-top: 60px; }
+    .hero h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
+    .hero h1 em, .dropzone strong { white-space: normal; }
+    .dropzone { min-height: 300px; padding: 30px; box-shadow: 10px 10px 0 var(--acid); }
+    :global(.message) { grid-template-columns: 1fr; gap: 16px; }
+    :global(.message-label) { flex-direction: row; }
+    .thread-page { padding: 32px 24px; min-height: 0; }
+    .thread-meta { gap: 20px; align-items: flex-end; }
+    .thread-header h1 { margin-bottom: 35px; }
+    .thread-page footer { align-items: flex-start; gap: 18px; }
+    .thread-credit { flex-wrap: wrap; }
+    .home-footer { padding-block: 14px; flex-wrap: wrap; text-align: center; }
+    .home-showcase { padding-inline: 24px; }
+    .provider-board { grid-template-columns: 1fr; }
+    .provider-item { min-height: 92px; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .masthead, .toolbar { display: none !important; }
+    main, .workspace, .page-wrap { display: block !important; min-height: 0; padding: 0; background: white; }
+    .thread-page { width: 100%; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+    .message { break-inside: avoid; }
+  }
+</style>

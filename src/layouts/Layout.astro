@@ -1,0 +1,30 @@
+---
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('threadpress-theme');
+      document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--canvas, #e9e8df); color: var(--ink, #171713); color-scheme: light dark; font-family: "Avenir Next", "Segoe UI", sans-serif; }
+  body { margin: 0; min-width: 320px; }
+  button, input, select { font: inherit; }
+  button { color: inherit; }
+  ::selection { background: #d8ff57; color: #171713; }
+</style>
